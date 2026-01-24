@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Edit Portfolio</h2>
+  <form method="post" enctype="multipart/form-data">
+    <label>About</label>
+    <textarea name="about" rows="5">{{ portfolio.about }}</textarea>
+
+    <label>Projects (one per line, or include links)</label>
+    <textarea name="projects" rows="5">{{ portfolio.projects }}</textarea>
+
+    <label>Skills (comma separated)</label>
+    <input name="skills" value="{{ portfolio.skills }}" />
+
+    <label>Profile Image (optional)</label>
+    <input type="file" name="profile_image" accept="image/*" />
+
+    <button class="btn" type="submit">Save</button>
+  </form>
+{% endblock %}

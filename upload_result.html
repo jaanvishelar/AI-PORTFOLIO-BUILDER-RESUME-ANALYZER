@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Resume Analysis Result</h2>
+  <section class="card">
+    <h4>Detected Skills</h4>
+    {% if skills %}
+      <ul>
+        {% for s in skills %}
+          <li>{{ s }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No skills matched from our database. Add them manually in Edit Portfolio.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h4>Top Keywords</h4>
+    <p>{{ keywords|join(", ") }}</p>
+  </section>
+
+  <section class="card">
+    <h4>Preview of extracted text</h4>
+    <pre class="text-preview">{{ text_preview }}</pre>
+  </section>
+
+  <p><a class="btn" href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+{% endblock %}

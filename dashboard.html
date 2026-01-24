@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Welcome, {{ user.fullname }}</h2>
+  <section class="card">
+    <h3>Your Portfolio Summary</h3>
+    <p><strong>About:</strong> {{ portfolio.about or "No about info yet" }}</p>
+    <p><strong>Skills:</strong> {{ portfolio.skills or "No skills detected yet" }}</p>
+    <p><strong>Projects:</strong> {{ portfolio.projects or "Add projects below" }}</p>
+    <p><a class="btn" href="{{ url_for('view_portfolio', username=user.username) }}" target="_blank">View Portfolio Page</a>
+       <a class="btn secondary" href="{{ url_for('download_portfolio', username=user.username) }}">Download Portfolio ZIP</a></p>
+  </section>
+
+  <section class="card">
+    <h3>Upload Resume (PDF)</h3>
+    <form method="post" action="{{ url_for('upload_resume') }}" enctype="multipart/form-data">
+      <input type="file" name="resume" accept="application/pdf" />
+      <button class="btn" type="submit">Upload & Analyze</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h3>Edit Portfolio Details</h3>
+    <p><a class="btn" href="{{ url_for('edit_portfolio') }}">Edit About / Projects / Skills</a></p>
+  </section>
+{% endblock %}

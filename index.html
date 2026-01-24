@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Home - AI Portfolio Builder{% endblock %}
+{% block content %}
+  <div class="hero">
+    <h1>Build a professional portfolio automatically</h1>
+    <p>Upload your resume, let the system analyze it and create a shareable portfolio page you can send to recruiters.</p>
+    <div class="home-actions">
+      <a class="btn" href="{{ url_for('register') }}">Get Started — Register</a>
+      <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+    </div>
+  </div>
+{% endblock %}
